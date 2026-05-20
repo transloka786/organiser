@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transloka OS — Nikhil & Pragati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF9F5;
+    --paper: #FFFFFF;
+    --ink: #1A0F0A;
+    --ink-soft: #6B5D54;
+    --ink-faint: #B5A89E;
+    --pink: #FF6B9D;
+    --pink-soft: #FFE5EE;
+    --pink-deep: #D63384;
+    --orange: #FF8A3D;
+    --orange-soft: #FFE8D6;
+    --orange-deep: #E5642A;
+    --line: #F0E6DE;
+    --line-strong: #E5D5C8;
+    --shadow: 0 1px 3px rgba(214, 51, 132, 0.06), 0 4px 20px rgba(214, 51, 132, 0.04);
+    --shadow-lift: 0 4px 12px rgba(214, 51, 132, 0.08), 0 12px 40px rgba(214, 51, 132, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(at 15% 10%, rgba(255, 138, 61, 0.08) 0%, transparent 40%),
+      radial-gradient(at 85% 90%, rgba(255, 107, 157, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .display { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* --- LAYOUT --- */
+  .app {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 28px 100px;
+  }
+  header.top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .brand .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 500;
+    font-style: italic;
+    background: linear-gradient(120deg, var(--pink-deep), var(--orange-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .brand .tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    padding-bottom: 6px;
+  }
+  .who {
+    display: flex; gap: 8px;
+    font-size: 13px;
+  }
+  .who .chip {
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .who .chip.active.nikhil {
+    background: var(--orange); color: white; border-color: var(--orange);
+  }
+  .who .chip.active.pragati {
+    background: var(--pink); color: white; border-color: var(--pink);
+  }
+  .who .chip.active.both {
+    background: var(--ink); color: white; border-color: var(--ink);
+  }
+
+  /* --- NAV --- */
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: var(--paper);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin-bottom: 28px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  nav.tabs button {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.16s;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  nav.tabs button:hover { color: var(--ink); background: var(--bg); }
+  nav.tabs button.active {
+    background: linear-gradient(120deg, var(--pink-soft), var(--orange-soft));
+    color: var(--ink);
+  }
+  nav.tabs button .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--pink); display: inline-block;
+  }
+
+  /* --- CARDS --- */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2, .card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .card h2 { font-size: 24px; margin-bottom: 4px; }
+  .card h3 { font-size: 18px; margin-bottom: 12px; }
+  .card .sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  /* --- TODAY --- */
+  .today-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .today-grid { grid-template-columns: 1fr; }
+  }
+  .today-card {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .today-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .today-card.nikhil::before { background: linear-gradient(90deg, var(--orange), var(--orange-deep)); }
+  .today-card.pragati::before { background: linear-gradient(90deg, var(--pink), var(--pink-deep)); }
+  .today-card.us::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+  .today-card .label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .today-card .name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-style: italic;
+    margin-bottom: 18px;
+  }
+  .today-card.nikhil .name { color: var(--orange-deep); }
+  .today-card.pragati .name { color: var(--pink-deep); }
+  .today-card.us .name {
+    background: linear-gradient(120deg, var(--orange-deep), var(--pink-deep));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .focus-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    cursor: pointer;
+  }
+  .focus-item:last-child { border-bottom: none; }
+  .check {
+    width: 20px; height: 20px;
+    border-radius: 7px;
+    border: 1.5px solid var(--line-strong);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: var(--paper);
+  }
+  .check.done {
+    background: linear-gradient(120deg, var(--pink), var(--orange));
+    border-color: transparent;
+  }
+  .check.done::after {
+    content: '✓';
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .focus-item .text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .focus-item.done .text { color: var(--ink-faint); text-decoration: line-through; }
+  .focus-item .meta {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .add-focus {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-soft);
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.15s;
+  }
+  .add-focus:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+  /* --- BIG NUMBERS BANNER --- */
+  .banner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 720px) {
+    .banner { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .stat .n {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat.pink .n { color: var(--pink-deep); }
+  .stat.orange .n { color: var(--orange-deep); }
+  .stat .l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+
+  /* --- MILESTONES (KritRNA) --- */
+  .phase {
+    margin-bottom: 22px;
+  }
+  .phase-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .phase-head .num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(120deg, var(--orange-soft), var(--pink-soft));
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .phase-head .title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    flex: 1;
+  }
+  .phase-head .progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .phase-bar {
+    height: 4px;
+    background: var(--line);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .phase-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+    transition: width 0.4s;
+  }
+  .task {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 0;
+    padding-left: 38px;
+    font-size: 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .task:last-child { border-bottom: none; }
+  .task.done { color: var(--ink-faint); }
+  .task.done .name { text-decoration: line-through; }
+  .task .name { flex: 1; }
+  .task .due {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+  }
+  .task .due.soon { color: var(--orange-deep); background: var(--orange-soft); }
+  .task .due.overdue { color: var(--pink-deep); background: var(--pink-soft); }
+
+  /* --- LEARNING TRACKS --- */
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .tracks { grid-template-columns: 1fr; } }
+  .track {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .track h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .track .desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .week-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: var(--bg);
+    margin-bottom: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .week-pill:hover { background: var(--pink-soft); }
+  .week-pill.done { opacity: 0.55; }
+  .week-pill.done .wlabel { text-decoration: line-through; }
+  .week-pill .wnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    background: var(--paper);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .week-pill .wlabel { flex: 1; }
+
+  /* --- RELATIONSHIP --- */
+  .relgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 720px) { .relgrid { grid-template-columns: 1fr; } }
+  .reltile {
+    background: linear-gradient(135deg, var(--pink-soft), var(--orange-soft));
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(214, 51, 132, 0.1);
+  }
+  .reltile h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: 4px;
+    color: var(--pink-deep);
+  }
+  .reltile .last {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .reltile .last.warn { color: var(--pink-deep); font-weight: 600; }
+  .reltile button {
+    background: var(--paper);
+    border: 1px solid rgba(214, 51, 132, 0.2);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+  .reltile button:hover { background: var(--pink); color: white; border-color: var(--pink); }
+
+  /* --- TIMELINE (relationship goals) --- */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-top: 16px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--pink), var(--orange));
+    border-radius: 2px;
+  }
+  .tlitem {
+    position: relative;
+    padding: 10px 0 16px;
+  }
+  .tlitem::before {
+    content: '';
+    position: absolute;
+    left: -27px; top: 16px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--pink);
+  }
+  .tlitem.done::before { background: var(--pink); }
+  .tlitem .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .tlitem .what {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    margin: 2px 0;
+  }
+  .tlitem .note { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* --- CHORES --- */
+  .chores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .chores-grid { grid-template-columns: 1fr; } }
+  .chore {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--paper);
+    font-size: 13.5px;
+  }
+  .chore .who-pill {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .chore .who-pill.n { background: var(--orange-soft); color: var(--orange-deep); }
+  .chore .who-pill.p { background: var(--pink-soft); color: var(--pink-deep); }
+  .chore .who-pill.b { background: var(--bg); color: var(--ink-soft); border: 1px dashed var(--line-strong); }
+
+  /* --- REPAIRS / GROCERY --- */
+  .repair-list, .grocery-list {
+    list-style: none;
+  }
+  .repair-list li, .grocery-list li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .repair-list li:last-child, .grocery-list li:last-child { border-bottom: none; }
+  .repair-list .priority {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .priority.high { background: var(--pink-soft); color: var(--pink-deep); }
+  .priority.med { background: var(--orange-soft); color: var(--orange-deep); }
+  .priority.low { background: var(--bg); color: var(--ink-soft); }
+  .repair-list .quote {
+    font-size: 11.5px; color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* --- TRIPS --- */
+  .trips {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .trips { grid-template-columns: 1fr; } }
+  .trip {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .trip .tier {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .trip .name {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    margin: 4px 0 8px;
+    font-style: italic;
+  }
+  .trip .meta {
+    display: flex; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .trip .meta span { padding: 2px 7px; background: var(--bg); border-radius: 5px; }
+  .savings {
+    height: 6px; background: var(--line);
+    border-radius: 100px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .savings .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--orange));
+  }
+  .trip .saved {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* --- DATE NIGHT IDEAS --- */
+  .ideas {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px;
+  }
+  .ideas .idea {
+    padding: 6px 12px;
+    background: linear-gradient(120deg, var(--pink-soft), var(--orange-soft));
+    border-radius: 100px;
+    font-size: 12.5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .ideas .idea:hover { border-color: var(--pink); }
+
+  /* --- WEEK CALENDAR --- */
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 720px) { .week { grid-template-columns: repeat(2, 1fr); } }
+  .day {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 12px;
+    min-height: 130px;
+    box-shadow: var(--shadow);
+  }
+  .day.today { border-color: var(--pink); border-width: 2px; }
+  .day .dayname {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 2px;
+  }
+  .day.today .dayname { color: var(--pink-deep); }
+  .day .daynum {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .evt {
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .evt.kr { background: var(--orange-soft); color: var(--orange-deep); }
+  .evt.le { background: var(--pink-soft); color: var(--pink-deep); }
+  .evt.re { background: linear-gradient(120deg, var(--pink-soft), var(--orange-soft)); }
+  .evt.ch { background: var(--bg); color: var(--ink-soft); border: 1px dashed var(--line-strong); }
+
+  /* --- INPUTS --- */
+  input[type="text"], input[type="date"], input[type="number"], textarea, select {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--pink);
+  }
+  .btn {
+    background: linear-gradient(120deg, var(--pink), var(--orange));
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  .btn:hover { box-shadow: var(--shadow-lift); }
+  .btn:active { transform: scale(0.98); }
+  .btn.ghost {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  .btn.ghost:hover { background: var(--bg); }
+
+  /* --- MODAL --- */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(26, 15, 10, 0.4);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 480px;
+    width: calc(100% - 32px);
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lift);
+  }
+  .modal h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .modal .row { margin-bottom: 12px; }
+  .modal label {
+    display: block; font-size: 12px; color: var(--ink-soft);
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .modal .actions {
+    display: flex; gap: 8px; justify-content: flex-end;
+    margin-top: 18px;
+  }
+
+  /* --- SECTION HEADERS --- */
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--pink-deep), var(--orange-deep));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-head .actions { display: flex; gap: 8px; }
+
+  /* --- COLLAPSIBLE --- */
+  details summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--pink-deep);
+    font-weight: 500;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: '+ '; }
+  details[open] summary::before { content: '− '; }
+
+  .empty {
+    text-align: center;
+    color: var(--ink-faint);
+    padding: 40px 20px;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* --- VIEW SWITCHING --- */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer a { color: var(--pink-deep); text-decoration: none; margin: 0 6px; cursor: pointer; }
+
+  /* mobile */
+  @media (max-width: 600px) {
+    .app { padding: 20px 16px 80px; }
+    .brand .logo { font-size: 26px; }
+    .section-head h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">transloka</div>
+    <div class="tag">life · work · us</div>
+  </div>
+  <div class="who" id="whoFilter">
+    <div class="chip both active" data-w="both">Both</div>
+    <div class="chip nikhil" data-w="nikhil">Nikhil</div>
+    <div class="chip pragati" data-w="pragati">Pragati</div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="active" data-t="today">Today</button>
+  <button data-t="kritrna">KritRNA</button>
+  <button data-t="learn">Pragati's Learning</button>
+  <button data-t="us">Us</button>
+  <button data-t="home">Home</button>
+  <button data-t="trips">Trips</button>
+  <button data-t="week">Week</button>
+</nav>
+
+<!-- ============ TODAY ============ -->
+<section class="view active" id="v-today">
+
+  <div class="banner" id="todayStats"></div>
+
+  <div class="today-grid">
+    <div class="today-card nikhil">
+      <div class="label">Today · Founder</div>
+      <div class="name">Nikhil</div>
+      <div id="focus-nikhil"></div>
+      <button class="add-focus" onclick="addFocus('nikhil')">+ add focus for today</button>
+    </div>
+    <div class="today-card pragati">
+      <div class="label">Today · Strategy & Learning</div>
+      <div class="name">Pragati</div>
+      <div id="focus-pragati"></div>
+      <button class="add-focus" onclick="addFocus('pragati')">+ add focus for today</button>
+    </div>
+    <div class="today-card us">
+      <div class="label">Today · Together</div>
+      <div class="name">Us</div>
+      <div id="focus-us"></div>
+      <button class="add-focus" onclick="addFocus('us')">+ add focus for today</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 22px;">
+    <h3>This week's one thing</h3>
+    <div class="sub">Pick ONE outcome that will make this week feel like a win — even if everything else slips.</div>
+    <input type="text" id="weekOneThing" placeholder="e.g. ICICI corporate account opened & first deposit done" />
+  </div>
+
+</section>
+
+<!-- ============ KRITRNA ============ -->
+<section class="view" id="v-kritrna">
+  <div class="section-head">
+    <h2>KritRNA <em>milestones</em></h2>
+    <div class="actions">
+      <button class="btn ghost" onclick="addPhase()">+ phase</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sub">The path from where you are now (PAN/TAN done, banking next) to seed-funded translation biology company.</div>
+    <div id="phases"></div>
+  </div>
+
+  <div class="card">
+    <h3>Investor due-diligence answers</h3>
+    <div class="sub">Stress-test answers you've been preparing. Add notes as positions firm up.</div>
+    <div id="ddQuestions"></div>
+    <button class="btn ghost" style="margin-top: 10px;" onclick="addDD()">+ add DD question</button>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="view" id="v-learn">
+  <div class="section-head">
+    <h2>Pragati's <em>learning paths</em></h2>
+  </div>
+  <div class="card">
+    <div class="sub">Three parallel tracks built for a History Honors graduate going into biotech leadership. Each week = one concrete deliverable, not a vague topic. History major → strategic asset (you bring the human and narrative perspective KritRNA needs).</div>
+  </div>
+  <div class="tracks" id="tracksGrid"></div>
+</section>
+
+<!-- ============ US (relationship) ============ -->
+<section class="view" id="v-us">
+  <div class="section-head">
+    <h2>Us — <em>not just KritRNA</em></h2>
+  </div>
+  <div class="card">
+    <h3>The "haven't done in a while" board</h3>
+    <div class="sub">Gentle nudges, no guilt. Click "did it" when you do.</div>
+    <div class="relgrid" id="relTiles"></div>
+  </div>
+
+  <div class="card">
+    <h3>Relationship timeline → marriage</h3>
+    <div class="sub">A loose timeline you can edit. The point isn't deadlines — it's seeing the path.</div>
+    <div class="timeline" id="relTimeline"></div>
+    <button class="btn ghost" style="margin-top: 10px;" onclick="addTimelineItem()">+ add milestone</button>
+  </div>
+
+  <div class="card">
+    <h3>Date night ideas — Delhi & beyond</h3>
+    <div class="sub">When you decide to go out, the decision fatigue is the killer. Pre-load options.</div>
+    <div class="ideas" id="dateIdeas"></div>
+    <details style="margin-top: 14px;">
+      <summary>add a new idea</summary>
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <input type="text" id="newDateIdea" placeholder="e.g. Brunch at Diggin Cafe + bookshop crawl in Khan Market" />
+        <button class="btn" onclick="addDateIdea()">add</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Recent log</h3>
+    <div class="sub">What you actually did together. Looking back at this is the dopamine.</div>
+    <div id="relLog"></div>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+  <div class="section-head">
+    <h2>Home <em>operations</em></h2>
+  </div>
+
+  <div class="card">
+    <h3>Chores — who does what</h3>
+    <div class="sub">Rotates weekly. Re-assign by clicking the pill.</div>
+    <div class="chores-grid" id="choresGrid"></div>
+    <button class="btn ghost" style="margin-top: 14px;" onclick="addChore()">+ add chore</button>
+  </div>
+
+  <div class="card">
+    <h3>Repairs & upgrades backlog</h3>
+    <div class="sub">House painting, fixes, things you keep meaning to do.</div>
+    <ul class="repair-list" id="repairs"></ul>
+    <button class="btn ghost" style="margin-top: 14px;" onclick="addRepair()">+ add repair</button>
+  </div>
+
+  <div class="card">
+    <h3>Grocery & garden</h3>
+    <div class="sub">Add as you remember. Pragati's plant care notes go here too.</div>
+    <ul class="grocery-list" id="grocery"></ul>
+    <div style="display: flex; gap: 8px; margin-top: 10px;">
+      <input type="text" id="newGrocery" placeholder="e.g. Tulsi cuttings, atta, almond milk..." />
+      <button class="btn" onclick="addGrocery()">add</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIPS ============ -->
+<section class="view" id="v-trips">
+  <div class="section-head">
+    <h2>Trips — <em>near, mid, far</em></h2>
+    <button class="btn" onclick="addTrip()">+ plan a trip</button>
+  </div>
+  <div class="card">
+    <div class="sub">Three tiers: Delhi day trips & weekends → India trips → foreign. Track savings goal per trip so you can see the path.</div>
+    <div class="trips" id="tripsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ WEEK ============ -->
+<section class="view" id="v-week">
+  <div class="section-head">
+    <h2>This <em>week</em></h2>
+    <div class="actions">
+      <button class="btn ghost" onclick="shiftWeek(-1)">← prev</button>
+      <button class="btn ghost" onclick="shiftWeek(0)">today</button>
+      <button class="btn ghost" onclick="shiftWeek(1)">next →</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sub" id="weekRange"></div>
+    <div class="week" id="weekGrid"></div>
+    <details style="margin-top: 18px;">
+      <summary>add an event</summary>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 80px; gap: 8px; margin-top: 10px;">
+        <input type="date" id="evDate" />
+        <select id="evKind">
+          <option value="kr">KritRNA</option>
+          <option value="le">Learning</option>
+          <option value="re">Us / Date</option>
+          <option value="ch">Chore / Errand</option>
+        </select>
+        <input type="text" id="evText" placeholder="what's happening?" />
+        <button class="btn" onclick="addEvent()">add</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  transloka os · v1 · made for nikhil & pragati ·
+  <a onclick="exportData()">export json</a> ·
+  <a onclick="importData()">import json</a> ·
+  <a onclick="exportSheetsCSV()">export csv (for sheets)</a> ·
+  <a onclick="if(confirm('reset everything?')) { localStorage.clear(); location.reload(); }">reset</a>
+</footer>
+
+</div>
+
+<!-- modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+/* ====================================================================
+   TRANSLOKA OS — single-file life manager for Nikhil & Pragati
+   data persists in localStorage; export to JSON or CSV anytime
+   ==================================================================== */
+
+const STORE_KEY = 'transloka_os_v1';
+
+// -------- DEFAULT SEED DATA (only used if localStorage is empty) --------
+const SEED = {
+  todayDate: todayStr(),
+  focus: {
+    nikhil: [
+      { id: uid(), text: 'ICICI iStartup 2.0 — submit pending documents', done: false, meta: 'KritRNA · banking' },
+      { id: uid(), text: 'Draft DPIIT Startup India application sections 1-3', done: false, meta: 'KritRNA · compliance' },
+      { id: uid(), text: 'Reply to 1 investor email or angel intro', done: false, meta: 'KritRNA · fundraising' }
+    ],
+    pragati: [
+      { id: uid(), text: 'Python: complete "variables & types" exercise set', done: false, meta: 'Learning · code · week 1' },
+      { id: uid(), text: 'Draft caption for next tRNA Chronicles reel', done: false, meta: 'Content · Instagram' },
+      { id: uid(), text: 'Read 1 chapter — "Molecular Biology of the Gene" (intro)', done: false, meta: 'Learning · biology' }
+    ],
+    us: [
+      { id: uid(), text: 'Cook one meal together (no phones)', done: false, meta: 'Us · 45 min' },
+      { id: uid(), text: 'Water the garden together at sunset', done: false, meta: 'Us · 15 min' }
+    ]
+  },
+  weekOneThing: 'Open ICICI iStartup current account & deposit first ₹',
+
+  phases: [
+    {
+      id: uid(),
+      title: 'Company formation — finish the foundation',
+      tasks: [
+        { id: uid(), name: 'PAN & TAN registration', done: true },
+        { id: uid(), name: 'Open ICICI iStartup 2.0 corporate current account', done: false, due: '2026-06-15' },
+        { id: uid(), name: 'DPIIT Startup India registration', done: false, due: '2026-06-30' },
+        { id: uid(), name: 'Get DSC for both directors (you + Pragati)', done: false, due: '2026-06-10' },
+        { id: uid(), name: 'Register on Startup India portal & create profile', done: false },
+        { id: uid(), name: 'GST registration (if applicable for grants)', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'IP & legal moat',
+      tasks: [
+        { id: uid(), name: 'Provisional patent — suppressor tRNA design platform', done: false, due: '2026-07-20' },
+        { id: uid(), name: 'Trademark KritRNA wordmark + logo', done: false },
+        { id: uid(), name: 'Founders agreement (you + Pragati, 0.5% structure documented)', done: false, due: '2026-06-30' },
+        { id: uid(), name: 'India → US holdco structure — talk to 2 startup lawyers', done: false },
+        { id: uid(), name: 'ENSURE database licensing conversation initiated', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'POC & wet-lab pathway',
+      tasks: [
+        { id: uid(), name: 'MVP: suppressor tRNA design engine — input mutation, output ranked candidates', done: false, due: '2026-08-30' },
+        { id: uid(), name: 'Pick lead indication: CFTR vs DMD vs β-thalassemia (decision doc)', done: false, due: '2026-06-25' },
+        { id: uid(), name: 'Wet-lab partner shortlist — 3 Indian academic labs', done: false },
+        { id: uid(), name: 'Run first in-silico validation on 5 published nonsense mutations', done: false },
+        { id: uid(), name: 'CRO conversation — at least 2 quotes for HEK293 readthrough assay', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Incubators, grants, soft funding',
+      tasks: [
+        { id: uid(), name: 'C-CAMP application — review deadlines', done: false, due: '2026-07-15' },
+        { id: uid(), name: 'BIRAC BIG / SEED grant application drafted', done: false, due: '2026-08-15' },
+        { id: uid(), name: 'AIC-CCMB application', done: false },
+        { id: uid(), name: 'IKP Knowledge Park outreach', done: false },
+        { id: uid(), name: 'BioNEST cluster — pick top 2 BIONEST sites', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Seed round prep',
+      tasks: [
+        { id: uid(), name: 'Deck v1 — 12 slides max', done: false, due: '2026-07-10' },
+        { id: uid(), name: 'Competitive landscape doc finalized (Alltrna, Tevard, Mendra.ai)', done: false },
+        { id: uid(), name: '18-month budget v2 (you have ₹6.76 Cr draft — sanity-check with CA)', done: false },
+        { id: uid(), name: 'Build investor target list — 20 funds (India + US biotech)', done: false },
+        { id: uid(), name: '5 warm investor intros lined up', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Brand & outreach',
+      tasks: [
+        { id: uid(), name: 'KritRNA website v2 — investor-ready landing', done: false },
+        { id: uid(), name: 'tRNA Chronicles — finish all 7 episodes', done: false },
+        { id: uid(), name: 'Multilingual chatbot live on site', done: false },
+        { id: uid(), name: 'Cinematic explainer film — script lock', done: false },
+        { id: uid(), name: 'First press piece (YourStory / The Ken / Inc42)', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Rare disease India initiative (Pragati-led)',
+      tasks: [
+        { id: uid(), name: 'Map 20 Indian rare-disease parent foundations', done: false },
+        { id: uid(), name: 'Reach out to 5 international parent-led orgs (CF Foundation, DMD orgs)', done: false },
+        { id: uid(), name: 'Draft KritRNA Foundation mission doc', done: false },
+        { id: uid(), name: 'First webinar / community call concept', done: false }
+      ]
+    }
+  ],
+
+  dd: [
+    { id: uid(), q: 'What is your lead indication and why?', a: '' },
+    { id: uid(), q: 'Delivery strategy — LNP vs AAV vs naked? Why?', a: '' },
+    { id: uid(), q: 'Why India, why now, why you?', a: '' },
+    { id: uid(), q: 'IP position vs Alltrna & Tevard?', a: '' },
+    { id: uid(), q: 'India → US holdco structure — when do you flip?', a: '' },
+    { id: uid(), q: '18-month plan — what does success at month 18 look like?', a: '' },
+    { id: uid(), q: 'Team gap — when do you hire a technical co-founder?', a: '' },
+    { id: uid(), q: 'Regulatory pathway — CDSCO vs FDA, what comes first?', a: '' }
+  ],
+
+  tracks: [
+    {
+      id: uid(),
+      title: 'Code',
+      desc: 'Python → Instagram automation. End goal: bot that posts science myth-busting reels end-to-end.',
+      weeks: [
+        { id: uid(), label: 'Python basics — variables, loops, functions (replit.com)', done: false },
+        { id: uid(), label: 'File I/O & APIs — read JSON, call an API', done: false },
+        { id: uid(), label: 'Build a script that fetches PubMed abstracts by keyword', done: false },
+        { id: uid(), label: 'OpenAI API basics — generate a caption from a topic', done: false },
+        { id: uid(), label: 'ElevenLabs API — script → audio file', done: false },
+        { id: uid(), label: 'Stitch image + audio into a reel (moviepy)', done: false },
+        { id: uid(), label: 'Instagram Graph API — read your own posts (requires business account)', done: false },
+        { id: uid(), label: 'Auto-post to Instagram via Graph API', done: false },
+        { id: uid(), label: 'Comment moderation — auto-reply to common DMs/comments', done: false },
+        { id: uid(), label: 'CAPSTONE: full pipeline — topic CSV → 5 reels posted in a week', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Biology',
+      desc: 'From history honors to confident biotech 2nd director. Foundations first, then KritRNA-relevant depth.',
+      weeks: [
+        { id: uid(), label: 'Central dogma — DNA → RNA → Protein (Khan Academy + Crash Course)', done: false },
+        { id: uid(), label: 'What is a mutation? Types & consequences', done: false },
+        { id: uid(), label: 'What is a nonsense mutation / PTC? (this IS KritRNA)', done: false },
+        { id: uid(), label: 'tRNA — structure, anticodon, charging by synthetases', done: false },
+        { id: uid(), label: 'Suppressor tRNAs — the core KritRNA concept', done: false },
+        { id: uid(), label: 'Translation — initiation, elongation, termination', done: false },
+        { id: uid(), label: 'NMD (nonsense-mediated decay) — why most PTC mRNAs die', done: false },
+        { id: uid(), label: 'Rare diseases caused by PTCs — CF, DMD, β-thal, hemophilia', done: false },
+        { id: uid(), label: 'Read 1 KritRNA-relevant paper with Nikhil walking through it', done: false },
+        { id: uid(), label: 'CAPSTONE: explain KritRNA\'s science in 5 minutes on camera', done: false }
+      ]
+    },
+    {
+      id: uid(),
+      title: 'Strategy & Voice',
+      desc: 'Your unique edge: history-trained narrative thinking applied to biotech. This track makes you irreplaceable.',
+      weeks: [
+        { id: uid(), label: 'Read: "The Emperor of All Maladies" (Mukherjee) — biotech storytelling', done: false },
+        { id: uid(), label: 'Write KritRNA\'s origin story (1 page, your voice)', done: false },
+        { id: uid(), label: 'Map 20 Indian rare-disease parent foundations — spreadsheet', done: false },
+        { id: uid(), label: 'Interview 1 parent of a child with a rare disease', done: false },
+        { id: uid(), label: 'Draft the KritRNA Foundation mission statement', done: false },
+        { id: uid(), label: 'Content strategy doc — Instagram + Pragati\'s page roles separated', done: false },
+        { id: uid(), label: 'Frame 3 narrative angles for pitch deck (humanities lens)', done: false },
+        { id: uid(), label: 'Run 1 community event / webinar concept', done: false },
+        { id: uid(), label: 'Public talk at a college or rare-disease meet', done: false },
+        { id: uid(), label: 'CAPSTONE: co-present KritRNA pitch with Nikhil', done: false }
+      ]
+    }
+  ],
+
+  relTiles: [
+    { id: uid(), name: 'Date night out', lastDone: null, targetDays: 14 },
+    { id: uid(), name: 'Fancy meal at home', lastDone: null, targetDays: 21 },
+    { id: uid(), name: 'Movie / OTT night together', lastDone: null, targetDays: 7 },
+    { id: uid(), name: 'No-phone evening', lastDone: null, targetDays: 7 },
+    { id: uid(), name: 'Walk / outdoor time together', lastDone: null, targetDays: 3 },
+    { id: uid(), name: 'Long conversation about us (not work)', lastDone: null, targetDays: 14 }
+  ],
+
+  relTimeline: [
+    { id: uid(), when: 'Q3 2026', what: 'Goa trip — first big getaway post-incorporation', done: false, note: '4-5 days, mid-budget' },
+    { id: uid(), when: 'Late 2026', what: 'Meet families together for KritRNA milestone celebration', done: false, note: '' },
+    { id: uid(), when: 'Q1 2027', what: 'House painting + repairs done', done: false, note: '' },
+    { id: uid(), when: 'Q2 2027', what: 'First international trip together (Southeast Asia?)', done: false, note: '' },
+    { id: uid(), when: '2027', what: 'Engagement', done: false, note: 'somewhere meaningful' },
+    { id: uid(), when: '2028', what: 'Marriage', done: false, note: '' },
+    { id: uid(), when: 'Post-seed close', what: 'Europe trip — celebrate funding', done: false, note: '' }
+  ],
+
+  dateIdeas: [
+    { id: uid(), text: 'Hauz Khas Village — drinks at Social + sunset at the lake' },
+    { id: uid(), text: 'Lodhi Garden picnic with food from Khan Chacha' },
+    { id: uid(), text: 'Brunch at Diggin Cafe + bookshop crawl' },
+    { id: uid(), text: 'Movie at PVR Saket + dessert at Big Chill' },
+    { id: uid(), text: 'Drive to Damdama Lake for a day' },
+    { id: uid(), text: 'Cook a 4-course tasting menu at home (one of us picks cuisine)' },
+    { id: uid(), text: 'Pottery / painting workshop in Shahpur Jat' },
+    { id: uid(), text: 'Sunday morning Sunder Nursery walk + coffee' }
+  ],
+
+  relLog: [],
+
+  chores: [
+    { id: uid(), name: 'Cooking — weekday dinners', who: 'b' },
+    { id: uid(), name: 'Cooking — weekend lunch', who: 'b' },
+    { id: uid(), name: 'Dishes', who: 'n' },
+    { id: uid(), name: 'Laundry', who: 'p' },
+    { id: uid(), name: 'Garden watering', who: 'p' },
+    { id: uid(), name: 'Garden pruning & repotting', who: 'b' },
+    { id: uid(), name: 'Grocery — staples', who: 'n' },
+    { id: uid(), name: 'Grocery — fresh produce', who: 'p' },
+    { id: uid(), name: 'Cleaning — common areas', who: 'b' },
+    { id: uid(), name: 'Trash & disposal', who: 'n' }
+  ],
+
+  repairs: [
+    { id: uid(), name: 'House painting — full repaint', priority: 'high', quote: '', done: false },
+    { id: uid(), name: 'Fix any leaking taps', priority: 'med', quote: '', done: false },
+    { id: uid(), name: 'Bedroom curtains — replace', priority: 'low', quote: '', done: false },
+    { id: uid(), name: 'Buy a proper work desk for Pragati', priority: 'high', quote: '', done: false },
+    { id: uid(), name: 'Deep clean — AC service before summer', priority: 'med', quote: '', done: false }
+  ],
+
+  grocery: [
+    { id: uid(), text: 'Atta · rice · dal restock', done: false },
+    { id: uid(), text: 'Coffee beans', done: false }
+  ],
+
+  trips: [
+    { id: uid(), tier: 'Delhi & nearby', name: 'Day trip to Damdama Lake', when: 'Any Sunday', budget: 3000, saved: 0 },
+    { id: uid(), tier: 'India', name: 'Goa — 5 days', when: 'Q3 2026', budget: 60000, saved: 5000 },
+    { id: uid(), tier: 'India', name: 'Ladakh — long trip', when: '2027', budget: 120000, saved: 0 },
+    { id: uid(), tier: 'Foreign', name: 'Thailand / Vietnam', when: '2027', budget: 180000, saved: 0 },
+    { id: uid(), tier: 'Foreign', name: 'Europe — post seed close', when: '2027-28', budget: 500000, saved: 0 }
+  ],
+
+  events: [
+    { id: uid(), date: todayStr(), kind: 'kr', text: 'ICICI iStartup follow-up' },
+    { id: uid(), date: todayStr(), kind: 're', text: 'Cook dinner together' }
+  ]
+};
+
+// -------- DATA LAYER --------
+function todayStr() {
+  const d = new Date();
+  return d.toISOString().slice(0,10);
+}
+function uid() { return Math.random().toString(36).slice(2,10); }
+function load() {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (!raw) {
+    localStorage.setItem(STORE_KEY, JSON.stringify(SEED));
+    return JSON.parse(JSON.stringify(SEED));
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    // ensure all top-level keys exist (forward compat)
+    for (const k of Object.keys(SEED)) {
+      if (!(k in parsed)) parsed[k] = SEED[k];
+    }
+    return parsed;
+  } catch(e) {
+    return JSON.parse(JSON.stringify(SEED));
+  }
+}
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+let state = load();
+
+// -------- ROUTING --------
+let activeTab = 'today';
+let whoFilter = 'both';
+
+document.querySelectorAll('#tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    activeTab = b.dataset.t;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('v-'+activeTab).classList.add('active');
+    render();
+  });
+});
+document.querySelectorAll('#whoFilter .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    whoFilter = c.dataset.w;
+    document.querySelectorAll('#whoFilter .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    render();
+  });
+});
+
+// -------- RENDER --------
+function render() {
+  // refresh focus date if day changed
+  if (state.todayDate !== todayStr()) {
+    // archive done items into log? for simplicity, just clear done state
+    state.todayDate = todayStr();
+    save();
+  }
+
+  renderTodayStats();
+  renderFocus();
+  document.getElementById('weekOneThing').value = state.weekOneThing || '';
+
+  renderPhases();
+  renderDD();
+  renderTracks();
+  renderRelTiles();
+  renderRelTimeline();
+  renderDateIdeas();
+  renderRelLog();
+  renderChores();
+  renderRepairs();
+  renderGrocery();
+  renderTrips();
+  renderWeek();
+}
+
+// ---- today stats ----
+function renderTodayStats() {
+  const el = document.getElementById('todayStats');
+  const totalKr = state.phases.reduce((a,p)=>a+p.tasks.length,0);
+  const doneKr = state.phases.reduce((a,p)=>a+p.tasks.filter(t=>t.done).length,0);
+  const totalLearn = state.tracks.reduce((a,t)=>a+t.weeks.length,0);
+  const doneLearn = state.tracks.reduce((a,t)=>a+t.weeks.filter(w=>w.done).length,0);
+  const allFocus = [...state.focus.nikhil, ...state.focus.pragati, ...state.focus.us];
+  const doneToday = allFocus.filter(f=>f.done).length;
+  const upcoming = state.relTimeline.filter(t=>!t.done).length;
+
+  el.innerHTML = `
+    <div class="stat pink"><div class="n">${doneToday}/${allFocus.length}</div><div class="l">today done</div></div>
+    <div class="stat orange"><div class="n">${doneKr}/${totalKr}</div><div class="l">KritRNA tasks</div></div>
+    <div class="stat pink"><div class="n">${doneLearn}/${totalLearn}</div><div class="l">learning weeks</div></div>
+    <div class="stat orange"><div class="n">${upcoming}</div><div class="l">us — ahead</div></div>
+  `;
+}
+
+// ---- focus ----
+function renderFocus() {
+  for (const who of ['nikhil','pragati','us']) {
+    const c = document.getElementById('focus-'+who);
+    const items = state.focus[who] || [];
+    if (whoFilter !== 'both' && whoFilter !== who && !(whoFilter==='nikhil'&&who==='us') && !(whoFilter==='pragati'&&who==='us')) {
+      // simplification: when filtering to one person, still show "us"
+    }
+    if (items.length === 0) {
+      c.innerHTML = '<div class="empty" style="padding: 20px 0; font-size: 13px;">no focus yet today</div>';
+      continue;
+    }
+    c.innerHTML = items.map(f => `
+      <div class="focus-item ${f.done?'done':''}" data-id="${f.id}" data-who="${who}">
+        <div class="check ${f.done?'done':''}" onclick="toggleFocus('${who}','${f.id}', event)"></div>
+        <div class="text">
+          <div>${escapeHtml(f.text)}</div>
+          ${f.meta ? `<div class="meta">${escapeHtml(f.meta)} · <a onclick="delFocus('${who}','${f.id}')" style="cursor:pointer; color: var(--ink-faint)">remove</a></div>` : `<div class="meta"><a onclick="delFocus('${who}','${f.id}')" style="cursor:pointer; color: var(--ink-faint)">remove</a></div>`}
+        </div>
+      </div>
+    `).join('');
+  }
+}
+function toggleFocus(who, id, e) {
+  if (e) e.stopPropagation();
+  const f = state.focus[who].find(x=>x.id===id);
+  if (f) { f.done = !f.done; save(); render(); }
+}
+function delFocus(who, id) {
+  state.focus[who] = state.focus[who].filter(x=>x.id!==id);
+  save(); render();
+}
+function addFocus(who) {
+  openModal(`add focus for ${who}`, `
+    <div class="row"><label>what's the focus?</label><input type="text" id="m_text" /></div>
+    <div class="row"><label>tag (optional)</label><input type="text" id="m_meta" placeholder="e.g. KritRNA · banking" /></div>
+  `, () => {
+    const text = document.getElementById('m_text').value.trim();
+    if (!text) return false;
+    const meta = document.getElementById('m_meta').value.trim();
+    state.focus[who].push({ id: uid(), text, done: false, meta });
+    save(); render();
+    return true;
+  });
+}
+
+// ---- week one thing ----
+document.getElementById('weekOneThing').addEventListener('change', e => {
+  state.weekOneThing = e.target.value;
+  save();
+});
+
+// ---- KritRNA phases ----
+function renderPhases() {
+  const el = document.getElementById('phases');
+  el.innerHTML = state.phases.map((p, pi) => {
+    const done = p.tasks.filter(t=>t.done).length;
+    const pct = p.tasks.length ? Math.round(done/p.tasks.length*100) : 0;
+    return `
+      <div class="phase">
+        <div class="phase-head">
+          <div class="num">${pi+1}</div>
+          <div class="title">${escapeHtml(p.title)} <a onclick="renamePhase('${p.id}')" style="font-size:11px; color: var(--ink-faint); cursor:pointer; margin-left:6px;">edit</a> <a onclick="delPhase('${p.id}')" style="font-size:11px; color: var(--ink-faint); cursor:pointer;">delete</a></div>
+          <div class="progress">${done}/${p.tasks.length} · ${pct}%</div>
+        </div>
+        <div class="phase-bar"><div class="fill" style="width:${pct}%"></div></div>
+        ${p.tasks.map(t => {
+          const dueClass = dueState(t.due);
+          return `<div class="task ${t.done?'done':''}">
+            <div class="check ${t.done?'done':''}" onclick="toggleTask('${p.id}','${t.id}')"></div>
+            <div class="name">${escapeHtml(t.name)}</div>
+            ${t.due ? `<div class="due ${dueClass}">${t.due}</div>` : ''}
+            <a onclick="delTask('${p.id}','${t.id}')" style="font-size:11px; color: var(--ink-faint); cursor:pointer;">×</a>
+          </div>`;
+        }).join('')}
+        <div style="padding-left: 38px; padding-top: 8px;">
+          <a onclick="addTask('${p.id}')" style="cursor:pointer; font-size: 12px; color: var(--pink-deep);">+ add task</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function dueState(due) {
+  if (!due) return '';
+  const t = todayStr();
+  if (due < t) return 'overdue';
+  const d = new Date(due) - new Date(t);
+  if (d <= 7*86400000) return 'soon';
+  return '';
+}
+function toggleTask(pid, tid) {
+  const p = state.phases.find(x=>x.id===pid);
+  const t = p.tasks.find(x=>x.id===tid);
+  t.done = !t.done; save(); render();
+}
+function delTask(pid, tid) {
+  const p = state.phases.find(x=>x.id===pid);
+  p.tasks = p.tasks.filter(x=>x.id!==tid);
+  save(); render();
+}
+function addTask(pid) {
+  openModal('add task', `
+    <div class="row"><label>task name</label><input type="text" id="m_name" /></div>
+    <div class="row"><label>due (optional)</label><input type="date" id="m_due" /></div>
+  `, () => {
+    const name = document.getElementById('m_name').value.trim();
+    if (!name) return false;
+    const due = document.getElementById('m_due').value;
+    state.phases.find(x=>x.id===pid).tasks.push({ id: uid(), name, done: false, due: due||undefined });
+    save(); render(); return true;
+  });
+}
+function addPhase() {
+  openModal('add phase', `
+    <div class="row"><label>phase title</label><input type="text" id="m_title" placeholder="e.g. Series A prep" /></div>
+  `, () => {
+    const title = document.getElementById('m_title').value.trim();
+    if (!title) return false;
+    state.phases.push({ id: uid(), title, tasks: [] });
+    save(); render(); return true;
+  });
+}
+function renamePhase(pid) {
+  const p = state.phases.find(x=>x.id===pid);
+  const newName = prompt('rename phase', p.title);
+  if (newName) { p.title = newName; save(); render(); }
+}
+function delPhase(pid) {
+  if (!confirm('delete this phase and all its tasks?')) return;
+  state.phases = state.phases.filter(x=>x.id!==pid);
+  save(); render();
+}
+
+// ---- DD questions ----
+function renderDD() {
+  const el = document.getElementById('ddQuestions');
+  el.innerHTML = state.dd.map(d => `
+    <details style="border-top: 1px dashed var(--line); padding-top: 8px;">
+      <summary><strong>${escapeHtml(d.q)}</strong></summary>
+      <textarea oninput="updateDD('${d.id}', this.value)" placeholder="your answer / notes..." style="margin-top:8px; min-height: 70px;">${escapeHtml(d.a)}</textarea>
+      <div style="margin-top:6px;"><a onclick="delDD('${d.id}')" style="cursor:pointer; font-size: 11px; color: var(--ink-faint);">remove question</a></div>
+    </details>
+  `).join('');
+}
+function updateDD(id, val) {
+  const d = state.dd.find(x=>x.id===id);
+  d.a = val; save();
+}
+function addDD() {
+  const q = prompt('what question do investors keep asking?');
+  if (q) { state.dd.push({ id: uid(), q, a: '' }); save(); render(); }
+}
+function delDD(id) {
+  state.dd = state.dd.filter(x=>x.id!==id); save(); render();
+}
+
+// ---- learning tracks ----
+function renderTracks() {
+  const el = document.getElementById('tracksGrid');
+  el.innerHTML = state.tracks.map(tr => {
+    const done = tr.weeks.filter(w=>w.done).length;
+    return `
+      <div class="track">
+        <h4>${escapeHtml(tr.title)}</h4>
+        <div class="desc">${escapeHtml(tr.desc)}</div>
+        <div style="font-family:'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); margin-bottom: 10px;">${done}/${tr.weeks.length} weeks done</div>
+        ${tr.weeks.map((w,i)=>`
+          <div class="week-pill ${w.done?'done':''}" onclick="toggleWeek('${tr.id}','${w.id}')">
+            <span class="wnum">W${i+1}</span>
+            <span class="wlabel">${escapeHtml(w.label)}</span>
+            <span class="check ${w.done?'done':''}" style="width:16px; height:16px;"></span>
+          </div>
+        `).join('')}
+        <a onclick="addWeek('${tr.id}')" style="cursor:pointer; font-size: 12px; color: var(--pink-deep); margin-top: 8px; display:inline-block;">+ add week</a>
+      </div>
+    `;
+  }).join('');
+}
+function toggleWeek(tid, wid) {
+  const tr = state.tracks.find(x=>x.id===tid);
+  const w = tr.weeks.find(x=>x.id===wid);
+  w.done = !w.done; save(); render();
+}
+function addWeek(tid) {
+  const label = prompt('what\'s the deliverable for this week?');
+  if (label) {
+    state.tracks.find(x=>x.id===tid).weeks.push({ id: uid(), label, done: false });
+    save(); render();
+  }
+}
+
+// ---- relationship tiles ----
+function renderRelTiles() {
+  const el = document.getElementById('relTiles');
+  el.innerHTML = state.relTiles.map(t => {
+    let lastTxt = 'never done yet';
+    let warnClass = 'warn';
+    if (t.lastDone) {
+      const days = Math.floor((Date.now() - new Date(t.lastDone)) / 86400000);
+      if (days === 0) lastTxt = 'today ✨';
+      else if (days === 1) lastTxt = 'yesterday';
+      else lastTxt = days + ' days ago';
+      warnClass = (days > (t.targetDays||14)) ? 'warn' : '';
+    }
+    return `
+      <div class="reltile">
+        <h4>${escapeHtml(t.name)}</h4>
+        <div class="last ${warnClass}">${lastTxt}</div>
+        <button onclick="markRelDone('${t.id}')">we did it 💛</button>
+        <button onclick="delRelTile('${t.id}')" style="background:transparent; border-color: transparent; color: var(--ink-faint); margin-left: 4px;">remove</button>
+      </div>
+    `;
+  }).join('') + `
+    <div class="reltile" style="background: transparent; border: 1px dashed var(--line-strong);">
+      <h4 style="color: var(--ink-soft);">+ add a thing</h4>
+      <div style="display:flex; gap: 6px; margin-top: 8px;">
+        <input type="text" id="newRelName" placeholder="e.g. Beach walk" style="font-size: 12px; padding: 6px 8px;" />
+        <button onclick="addRelTile()">add</button>
+      </div>
+    </div>
+  `;
+}
+function markRelDone(id) {
+  const t = state.relTiles.find(x=>x.id===id);
+  t.lastDone = new Date().toISOString();
+  state.relLog.unshift({ id: uid(), when: t.lastDone, what: t.name });
+  state.relLog = state.relLog.slice(0, 30);
+  save(); render();
+}
+function delRelTile(id) {
+  state.relTiles = state.relTiles.filter(x=>x.id!==id); save(); render();
+}
+function addRelTile() {
+  const name = document.getElementById('newRelName').value.trim();
+  if (!name) return;
+  state.relTiles.push({ id: uid(), name, lastDone: null, targetDays: 14 });
+  save(); render();
+}
+
+// ---- timeline ----
+function renderRelTimeline() {
+  const el = document.getElementById('relTimeline');
+  el.innerHTML = state.relTimeline.map(t => `
+    <div class="tlitem ${t.done?'done':''}">
+      <div class="when">${escapeHtml(t.when)}</div>
+      <div class="what">${escapeHtml(t.what)} <a onclick="toggleTL('${t.id}')" style="font-size: 11px; cursor:pointer; color: var(--ink-faint); margin-left: 6px;">${t.done?'undo':'mark done'}</a> <a onclick="delTL('${t.id}')" style="font-size: 11px; cursor:pointer; color: var(--ink-faint);">×</a></div>
+      ${t.note ? `<div class="note">${escapeHtml(t.note)}</div>` : ''}
+    </div>
+  `).join('');
+}
+function toggleTL(id) { const t=state.relTimeline.find(x=>x.id===id); t.done=!t.done; save(); render(); }
+function delTL(id) { state.relTimeline = state.relTimeline.filter(x=>x.id!==id); save(); render(); }
+function addTimelineItem() {
+  openModal('add milestone', `
+    <div class="row"><label>when (e.g. Q3 2026, Late 2027)</label><input type="text" id="m_when" /></div>
+    <div class="row"><label>what</label><input type="text" id="m_what" /></div>
+    <div class="row"><label>note (optional)</label><input type="text" id="m_note" /></div>
+  `, () => {
+    const when = document.getElementById('m_when').value.trim();
+    const what = document.getElementById('m_what').value.trim();
+    const note = document.getElementById('m_note').value.trim();
+    if (!when || !what) return false;
+    state.relTimeline.push({ id: uid(), when, what, done: false, note });
+    save(); render(); return true;
+  });
+}
+
+// ---- date ideas ----
+function renderDateIdeas() {
+  const el = document.getElementById('dateIdeas');
+  el.innerHTML = state.dateIdeas.map(d => `
+    <div class="idea" onclick="useDateIdea('${d.id}')">${escapeHtml(d.text)} <span style="opacity:0.4; margin-left: 4px;" onclick="event.stopPropagation(); delDateIdea('${d.id}')">×</span></div>
+  `).join('');
+}
+function addDateIdea() {
+  const text = document.getElementById('newDateIdea').value.trim();
+  if (!text) return;
+  state.dateIdeas.push({ id: uid(), text });
+  document.getElementById('newDateIdea').value = '';
+  save(); render();
+}
+function delDateIdea(id) {
+  state.dateIdeas = state.dateIdeas.filter(x=>x.id!==id); save(); render();
+}
+function useDateIdea(id) {
+  const d = state.dateIdeas.find(x=>x.id===id);
+  if (confirm('add "'+d.text+'" to today\'s "Us" focus?')) {
+    state.focus.us.push({ id: uid(), text: d.text, done: false, meta: 'Date · planned' });
+    save(); render();
+    document.querySelector('[data-t="today"]').click();
+  }
+}
+
+// ---- rel log ----
+function renderRelLog() {
+  const el = document.getElementById('relLog');
+  if (state.relLog.length === 0) {
+    el.innerHTML = '<div class="empty">nothing logged yet — go do something together 💛</div>';
+    return;
+  }
+  el.innerHTML = state.relLog.map(l => {
+    const d = new Date(l.when);
+    return `<div style="display:flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); min-width: 100px;">${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</span>
+      <span>${escapeHtml(l.what)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ---- chores ----
+function renderChores() {
+  const el = document.getElementById('choresGrid');
+  el.innerHTML = state.chores.map(c => `
+    <div class="chore">
+      <span>${escapeHtml(c.name)} <a onclick="delChore('${c.id}')" style="color: var(--ink-faint); font-size: 11px; cursor:pointer; margin-left: 4px;">×</a></span>
+      <span class="who-pill ${c.who}" onclick="rotateChore('${c.id}')">${c.who==='n'?'Nikhil':c.who==='p'?'Pragati':'Both'}</span>
+    </div>
+  `).join('');
+}
+function rotateChore(id) {
+  const c = state.chores.find(x=>x.id===id);
+  c.who = c.who==='n'?'p':c.who==='p'?'b':'n';
+  save(); render();
+}
+function delChore(id) { state.chores = state.chores.filter(x=>x.id!==id); save(); render(); }
+function addChore() {
+  const name = prompt('chore name?');
+  if (name) { state.chores.push({ id: uid(), name, who: 'b' }); save(); render(); }
+}
+
+// ---- repairs ----
+function renderRepairs() {
+  const el = document.getElementById('repairs');
+  el.innerHTML = state.repairs.map(r => `
+    <li>
+      <div class="check ${r.done?'done':''}" onclick="toggleRepair('${r.id}')"></div>
+      <span style="flex: 1; ${r.done?'text-decoration: line-through; color: var(--ink-faint);':''}">${escapeHtml(r.name)}</span>
+      ${r.quote ? `<span class="quote">${escapeHtml(r.quote)}</span>` : ''}
+      <span class="priority ${r.priority}" onclick="cyclePriority('${r.id}')">${r.priority}</span>
+      <a onclick="delRepair('${r.id}')" style="color: var(--ink-faint); font-size: 11px; cursor:pointer;">×</a>
+    </li>
+  `).join('');
+}
+function toggleRepair(id) { const r=state.repairs.find(x=>x.id===id); r.done=!r.done; save(); render(); }
+function cyclePriority(id) {
+  const r = state.repairs.find(x=>x.id===id);
+  r.priority = r.priority==='low'?'med':r.priority==='med'?'high':'low';
+  save(); render();
+}
+function delRepair(id) { state.repairs = state.repairs.filter(x=>x.id!==id); save(); render(); }
+function addRepair() {
+  openModal('add repair / upgrade', `
+    <div class="row"><label>what</label><input type="text" id="m_name" /></div>
+    <div class="row"><label>quote / cost note (optional)</label><input type="text" id="m_quote" placeholder="e.g. ~₹45k painters quote" /></div>
+    <div class="row"><label>priority</label>
+      <select id="m_prio"><option value="high">high</option><option value="med" selected>med</option><option value="low">low</option></select>
+    </div>
+  `, () => {
+    const name = document.getElementById('m_name').value.trim();
+    if (!name) return false;
+    state.repairs.push({
+      id: uid(), name,
+      quote: document.getElementById('m_quote').value.trim(),
+      priority: document.getElementById('m_prio').value,
+      done: false
+    });
+    save(); render(); return true;
+  });
+}
+
+// ---- grocery ----
+function renderGrocery() {
+  const el = document.getElementById('grocery');
+  el.innerHTML = state.grocery.map(g => `
+    <li>
+      <div class="check ${g.done?'done':''}" onclick="toggleGrocery('${g.id}')"></div>
+      <span style="flex: 1; ${g.done?'text-decoration: line-through; color: var(--ink-faint);':''}">${escapeHtml(g.text)}</span>
+      <a onclick="delGrocery('${g.id}')" style="color: var(--ink-faint); font-size: 11px; cursor:pointer;">×</a>
+    </li>
+  `).join('');
+}
+function toggleGrocery(id) { const g=state.grocery.find(x=>x.id===id); g.done=!g.done; save(); render(); }
+function delGrocery(id) { state.grocery = state.grocery.filter(x=>x.id!==id); save(); render(); }
+function addGrocery() {
+  const text = document.getElementById('newGrocery').value.trim();
+  if (!text) return;
+  state.grocery.push({ id: uid(), text, done: false });
+  document.getElementById('newGrocery').value = '';
+  save(); render();
+}
+
+// ---- trips ----
+function renderTrips() {
+  const el = document.getElementById('tripsGrid');
+  el.innerHTML = state.trips.map(t => {
+    const pct = t.budget ? Math.min(100, Math.round((t.saved/t.budget)*100)) : 0;
+    return `
+      <div class="trip">
+        <div class="tier">${escapeHtml(t.tier)}</div>
+        <div class="name">${escapeHtml(t.name)}</div>
+        <div class="meta"><span>${escapeHtml(t.when)}</span><span>₹${t.budget.toLocaleString('en-IN')}</span></div>
+        <div class="savings"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="saved">₹${t.saved.toLocaleString('en-IN')} saved · ${pct}%</div>
+        <div style="margin-top: 10px; display: flex; gap: 6px;">
+          <button class="btn ghost" style="font-size: 11.5px; padding: 5px 10px;" onclick="addSaved('${t.id}')">+ add saving</button>
+          <a onclick="delTrip('${t.id}')" style="color: var(--ink-faint); font-size: 11px; cursor:pointer; align-self: center;">delete</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function addSaved(id) {
+  const t = state.trips.find(x=>x.id===id);
+  const amt = parseInt(prompt('how much saved (₹)?', '5000'));
+  if (!isNaN(amt)) { t.saved += amt; save(); render(); }
+}
+function delTrip(id) {
+  if (!confirm('delete this trip?')) return;
+  state.trips = state.trips.filter(x=>x.id!==id); save(); render();
+}
+function addTrip() {
+  openModal('plan a trip', `
+    <div class="row"><label>tier</label>
+      <select id="m_tier">
+        <option>Delhi & nearby</option>
+        <option>India</option>
+        <option>Foreign</option>
+      </select>
+    </div>
+    <div class="row"><label>name</label><input type="text" id="m_name" placeholder="e.g. Goa — 5 days" /></div>
+    <div class="row"><label>when</label><input type="text" id="m_when" placeholder="e.g. Q3 2026" /></div>
+    <div class="row"><label>budget (₹)</label><input type="number" id="m_budget" /></div>
+  `, () => {
+    const name = document.getElementById('m_name').value.trim();
+    if (!name) return false;
+    state.trips.push({
+      id: uid(),
+      tier: document.getElementById('m_tier').value,
+      name,
+      when: document.getElementById('m_when').value.trim(),
+      budget: parseInt(document.getElementById('m_budget').value) || 0,
+      saved: 0
+    });
+    save(); render(); return true;
+  });
+}
+
+// ---- week ----
+let weekOffset = 0;
+function shiftWeek(dir) {
+  if (dir === 0) weekOffset = 0;
+  else weekOffset += dir;
+  render();
+}
+function renderWeek() {
+  const el = document.getElementById('weekGrid');
+  const today = new Date();
+  const dayOfWeek = today.getDay(); // 0=Sun
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dayOfWeek+6)%7) + weekOffset*7);
+
+  const range = document.getElementById('weekRange');
+  const end = new Date(monday); end.setDate(monday.getDate()+6);
+  range.textContent = `${monday.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — ${end.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`;
+
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let html = '';
+  for (let i=0; i<7; i++) {
+    const d = new Date(monday); d.setDate(monday.getDate()+i);
+    const ds = d.toISOString().slice(0,10);
+    const isToday = ds === todayStr();
+    const evts = state.events.filter(e=>e.date===ds);
+    html += `<div class="day ${isToday?'today':''}">
+      <div class="dayname">${days[i]}</div>
+      <div class="daynum">${d.getDate()}</div>
+      ${evts.map(e=>`<div class="evt ${e.kind}" title="click to delete" onclick="if(confirm('delete event?')) { state.events = state.events.filter(x=>x.id!=='${e.id}'); save(); render(); }">${escapeHtml(e.text)}</div>`).join('')}
+    </div>`;
+  }
+  el.innerHTML = html;
+}
+function addEvent() {
+  const date = document.getElementById('evDate').value;
+  const kind = document.getElementById('evKind').value;
+  const text = document.getElementById('evText').value.trim();
+  if (!date || !text) return alert('need a date and a description');
+  state.events.push({ id: uid(), date, kind, text });
+  document.getElementById('evText').value = '';
+  save(); render();
+}
+
+// ---- modal helpers ----
+function openModal(title, bodyHtml, onSave) {
+  const bg = document.getElementById('modalBg');
+  const c = document.getElementById('modalContent');
+  c.innerHTML = `
+    <h3>${escapeHtml(title)}</h3>
+    ${bodyHtml}
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">cancel</button>
+      <button class="btn" id="modalSaveBtn">save</button>
+    </div>
+  `;
+  bg.classList.add('open');
+  document.getElementById('modalSaveBtn').onclick = () => {
+    const ok = onSave();
+    if (ok !== false) closeModal();
+  };
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+}
+document.getElementById('modalBg').addEventListener('click', e => {
+  if (e.target.id === 'modalBg') closeModal();
+});
+
+// ---- export / import ----
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'transloka-os-backup-'+todayStr()+'.json';
+  a.click();
+}
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        state = JSON.parse(reader.result);
+        save(); render();
+        alert('imported ✓');
+      } catch(err) { alert('invalid file'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+function exportSheetsCSV() {
+  // Build a multi-sheet CSV-friendly export. We'll generate one CSV per major table.
+  const sheets = {
+    'KritRNA tasks': [['Phase','Task','Done','Due']],
+    'Focus today': [['Who','Text','Done','Meta']],
+    'Learning': [['Track','Week','Done']],
+    'Relationship log': [['When','What']],
+    'Trips': [['Tier','Name','When','Budget','Saved','% saved']],
+    'Repairs': [['Name','Priority','Quote','Done']],
+    'Chores': [['Name','Assigned']],
+    'Events': [['Date','Kind','Text']]
+  };
+  state.phases.forEach(p => p.tasks.forEach(t => sheets['KritRNA tasks'].push([p.title, t.name, t.done?'yes':'no', t.due||''])));
+  for (const w of ['nikhil','pragati','us']) state.focus[w].forEach(f => sheets['Focus today'].push([w, f.text, f.done?'yes':'no', f.meta||'']));
+  state.tracks.forEach(tr => tr.weeks.forEach(w => sheets['Learning'].push([tr.title, w.label, w.done?'yes':'no'])));
+  state.relLog.forEach(l => sheets['Relationship log'].push([new Date(l.when).toISOString().slice(0,10), l.what]));
+  state.trips.forEach(t => sheets['Trips'].push([t.tier, t.name, t.when, t.budget, t.saved, t.budget?Math.round(t.saved/t.budget*100):0]));
+  state.repairs.forEach(r => sheets['Repairs'].push([r.name, r.priority, r.quote||'', r.done?'yes':'no']));
+  state.chores.forEach(c => sheets['Chores'].push([c.name, c.who==='n'?'Nikhil':c.who==='p'?'Pragati':'Both']));
+  state.events.forEach(e => sheets['Events'].push([e.date, e.kind, e.text]));
+
+  // combine into one CSV with section headers
+  let csv = '';
+  for (const [sheet, rows] of Object.entries(sheets)) {
+    csv += `\n=== ${sheet} ===\n`;
+    csv += rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    csv += '\n';
+  }
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'transloka-os-'+todayStr()+'.csv';
+  a.click();
+}
+
+// ---- utils ----
+function escapeHtml(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---- init ----
+render();
+</script>
+
+</body>
+</html>
